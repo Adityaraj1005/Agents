@@ -22,7 +22,7 @@ def get_user_city():
 def search_knowledge_base(query):
     results = search(query, top_k=2)
 
-    log(f"📚 Knowledge base search: {query}")
+    log(f" Knowledge base search: {query}")
     for r in results:
         log(f"   {r['score']:.2f} - {r['source']} #{r['chunk_id']}")
 
@@ -110,11 +110,11 @@ def run_tool(tool_call):
 
     try:
         func_args = json.loads(tool_call.function.arguments or "{}")
-        log(f"🔧 {func_name}({func_args})")
+        log(f" {func_name}({func_args})")
         fn = FUNCTION_NAME_TO_FUNCTION_MAP[func_name]
         result = fn(**func_args)
     except Exception as e:
         result = f"Error while running {func_name} : {e}"
 
-    log(f"   ↳ {result}")
+    log(f"    {result}")
     return str(result)

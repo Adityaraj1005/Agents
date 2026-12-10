@@ -87,3 +87,5 @@ print(f"We have embedded {len(documents)} documents")
 
 user_query = "How many days I will get for maternity leave ?"
 test(user_query, documents, 3)
+
+
