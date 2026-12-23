@@ -1,0 +1,52 @@
+{
+  "title": "what is the weather of the city where i ",
+  "updated": "2026-12-24 00:18:44",
+  "messages": [
+    {
+      "role": "user",
+      "content": "what is the weather of the city where i live"
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_nuc559x6",
+          "type": "function",
+          "function": {
+            "name": "get_user_city",
+            "arguments": "{}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_nuc559x6",
+      "content": "Bangalore"
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_gzt9s0kk",
+          "type": "function",
+          "function": {
+            "name": "get_city_weather",
+            "arguments": "{\"city\":\"Bangalore\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_gzt9s0kk",
+      "content": "Bangalore: \u2728  +19\u00b0C\n"
+    },
+    {
+      "role": "assistant",
+      "content": "The current weather in Bangalore is +19\u00b0C. (weather_data.txt #1)"
+    }
+  ]
+}
