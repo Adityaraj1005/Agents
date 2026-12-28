@@ -117,3 +117,13 @@ The embeddings are built only if `vector_store.json` does not exist. After editi
 - The user's city is hardcoded as Bangalore.
 - Time and user city tools are defined both locally and on the MCP server, so the model receives them twice. The MCP version is the one that runs.
 - A broken chat file causes an error instead of being skipped.
+
+## File-by-file guide
+
+### `Utilities/utilities.py`
+
+Prints debug messages in grey, only when `DEBUG=True` is set in `.env`.
+
+- `START_SEQUENCE` and `END_SEQUENCE` are terminal codes that turn grey text on and off.
+- `log(text)` prints the message if debugging is on, and does nothing otherwise.
+- Used by `simple_ai_assistant.py`, `tools.py` and `mcp_client.py` to show which tools run.
