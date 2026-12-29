@@ -11,6 +11,7 @@ A command-line AI assistant for company employees. It answers general questions,
 - **RAG (Retrieval-Augmented Generation)**: relevant text is searched in company documents and given to the model, which cites the source.
 - **MCP (Model Context Protocol)**: some tools run in a separate server process.
 - **Chat history**: chats are saved as JSON files and can be resumed.
+- **Long-term memory**: lasting facts about you are saved in SQLite and remembered in future runs.
 
 ## How it works
 
@@ -25,9 +26,19 @@ simple_ai_assistant.py  --->  model (with the list of tools)
         |
         |-- time, user city        -> mcp_client.py -> mcp_servers/utilityServer.py
         |-- weather, knowledge base -> tools.py (rag.py does the search)
+        |-- remember a fact        -> tools.py -> long_term_memory.py (SQLite)
         |
 The tool result goes back to the model, which writes the final answer
 ```
+
+### Long-term memory in short
+
+1. You tell the assistant something lasting, such as your name.
+2. The model calls the `remember_fact` tool.
+3. The fact is saved in `long_term_memory.db`. Exact duplicates are ignored.
+4. At the next start, all saved facts are added to the system prompt.
+
+Chat history stores one conversation. Long-term memory is shared by all chats.
 
 ### RAG in short
 
@@ -45,6 +56,8 @@ The tool result goes back to the model, which writes the final answer
 | `tools.py` | Local tools and their descriptions for the model |
 | `rag.py` | Chunking, embeddings and search |
 | `memory.py` | Save, load and list chats |
+| `long_term_memory.py` | Save and list facts in SQLite |
+| `long_term_memory.db` | Database of saved facts (created automatically) |
 | `mcp_client.py` | Starts the MCP server and calls its tools |
 | `mcp_servers/utilityServer.py` | MCP server for time and user city (used by the app) |
 | `mcp_servers/weatherServer.py` | MCP weather server (not connected to the app yet) |
@@ -100,6 +113,7 @@ python simple_ai_assistant.py
 | `/new` | Start a new chat |
 | `/chats` | List saved chats |
 | `/resume` | Pick an old chat to continue |
+| `/memory` | Show saved facts |
 | `exit`, `quit`, `bye`, `goodbye` | Close the program |
 
 ## Example questions
@@ -115,7 +129,8 @@ The embeddings are built only if `vector_store.json` does not exist. After editi
 ## Known limitations
 
 - The user's city is hardcoded as Bangalore.
-- Time and user city tools are defined both locally and on the MCP server, so the model receives them twice. The MCP version is the one that runs.
+- Saved facts are loaded only at startup, so `/new` does not reload facts saved during the current run.
+- There is no command to edit or delete a saved fact.
 - A broken chat file causes an error instead of being skipped.
 
 ## File-by-file guide
@@ -127,3 +142,12 @@ Prints debug messages in grey, only when `DEBUG=True` is set in `.env`.
 - `START_SEQUENCE` and `END_SEQUENCE` are terminal codes that turn grey text on and off.
 - `log(text)` prints the message if debugging is on, and does nothing otherwise.
 - Used by `simple_ai_assistant.py`, `tools.py` and `mcp_client.py` to show which tools run.
+
+### `long_term_memory.py`
+
+Stores facts about the user in a SQLite database. `sqlite3` comes with Python, so nothing extra needs to be installed.
+
+- `run_sql(sql, args)` connects, runs one command, saves and closes.
+- `init_db()` creates the `facts` table if it does not exist.
+- `add_fact(fact)` saves a fact and skips exact duplicates.
+- `list_facts()` returns all facts with their ids.
