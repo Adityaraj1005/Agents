@@ -1,0 +1,33 @@
+{
+  "title": "My name is Adityaraj",
+  "updated": "2026-12-29 18:34:38",
+  "messages": [
+    {
+      "role": "user",
+      "content": "My name is Adityaraj"
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_9je4mqfw",
+          "type": "function",
+          "function": {
+            "name": "remember_fact",
+            "arguments": "{\"fact\":\"User's name is Adityaraj.\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_9je4mqfw",
+      "content": "Saved: User's name is Adityaraj."
+    },
+    {
+      "role": "assistant",
+      "content": "Your name has been saved as Adityaraj. Let me know how I can assist you! (fact saved)"
+    }
+  ]
+}

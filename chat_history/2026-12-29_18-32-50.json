@@ -1,0 +1,41 @@
+{
+  "title": "my name is Adityaraj",
+  "updated": "2026-12-29 18:33:01",
+  "messages": [
+    {
+      "role": "user",
+      "content": "my name is Adityaraj"
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_7k01q9om",
+          "type": "function",
+          "function": {
+            "name": "remember_fact",
+            "arguments": "{\"fact\":\"User's name is Adityaraj\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_7k01q9om",
+      "content": "Error while running remember_fact : module 'long_term_memory' has no attribute 'add_fact'"
+    },
+    {
+      "role": "assistant",
+      "content": ""
+    },
+    {
+      "role": "user",
+      "content": "my name is Adityarexit"
+    },
+    {
+      "role": "assistant",
+      "content": ""
+    }
+  ]
+}
